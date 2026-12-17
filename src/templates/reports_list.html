@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Отчёты сравнения{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Сохранённые отчёты сравнения</h1>
+
+<div class="table-responsive">
+    <table class="table table-hover table-sm align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Инв. № / Сотрудник</th>
+                <th>Стандарт</th>
+                <th>Соответствует</th>
+                <th>Дата</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.inventory.inventory_number }} · {{ item.inventory.employee_name }}</td>
+                <td>{{ item.standard.name }}</td>
+                <td>
+                    {% if item.is_compliant %}
+                    <span class="badge bg-success">Да</span>
+                    {% else %}
+                    <span class="badge bg-danger">Нет</span>
+                    {% endif %}
+                </td>
+                <td>{{ item.created_at.strftime('%d.%m.%Y %H:%M') if item.created_at else '—' }}</td>
+                <td>
+                    <a href="{{ url_for('main.report_export', report_id=item.id) }}" class="btn btn-outline-primary btn-sm">Экспорт CSV</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-muted text-center">Отчётов пока нет. Выполните сравнение.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

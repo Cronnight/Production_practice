@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Сравнение со стандартом{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Сравнение оборудования со стандартом</h1>
+<p class="text-muted">Выберите компьютер из инвентаря и корпоративный стандарт. Система покажет несоответствия и предложит замены.</p>
+
+<form method="post" class="card card-body mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label">Компьютер (инвентарь)</label>
+            <select name="inventory_id" class="form-select" required>
+                <option value="">— выберите —</option>
+                {% for inv in inventories %}
+                <option value="{{ inv.id }}">{{ inv.inventory_number }} · {{ inv.employee_name }} ({{ inv.cpu_cores }}c / {{ inv.ram_gb }}GB / {{ inv.storage_type }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-5">
+            <label class="form-label">Стандарт</label>
+            <select name="standard_id" class="form-select" required>
+                <option value="">— выберите —</option>
+                {% for std in standards %}
+                <option value="{{ std.id }}">{{ std.name }} (min {{ std.min_cpu_cores }}c / {{ std.min_ram_gb }}GB)</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Сравнить</button>
+        </div>
+    </div>
+    {% if not inventories %}
+    <div class="alert alert-warning mt-3 mb-0">Сначала добавьте хотя бы один компьютер в <a href="{{ url_for('main.inventory_new') }}">инвентарь</a>.</div>
+    {% endif %}
+</form>
+
+{% if result %}
+<div class="card mb-3 {% if result.is_compliant %}border-success{% else %}border-danger{% endif %}">
+    <div class="card-header {% if result.is_compliant %}bg-success text-white{% else %}bg-danger text-white{% endif %}">
+        {% if result.is_compliant %}Оборудование соответствует стандарту{% else %}Обнаружены несоответствия{% endif %}
+    </div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <h2 class="h6">Текущее состояние</h2>
+                <ul class="list-unstyled small">
+                    <li><strong>Инв. №:</strong> {{ result.inventory.inventory_number }}</li>
+                    <li><strong>Сотрудник:</strong> {{ result.inventory.employee_name }}</li>
+                    <li>CPU: {{ result.inventory.cpu_cores }} ядер @ {{ result.inventory.cpu_freq_ghz }} ГГц ({{ result.inventory.cpu_model }})</li>
+                    <li>ОЗУ: {{ result.inventory.ram_gb }} ГБ</li>
+                    <li>Диск: {{ result.inventory.storage_gb }} ГБ {{ result.inventory.storage_type }}</li>
+                    <li>ОС: {{ result.inventory.os_name }} {{ result.inventory.os_version }}</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h2 class="h6">Стандарт: {{ result.standard.name }}</h2>
+                <ul class="list-unstyled small">
+                    <li>Мин. CPU: {{ result.standard.min_cpu_cores }} ядер / {{ result.standard.min_cpu_freq_ghz }} ГГц</li>
+                    <li>Мин. ОЗУ: {{ result.standard.min_ram_gb }} ГБ (рек. {{ result.standard.recommended_ram_gb }})</li>
+                    <li>Мин. диск: {{ result.standard.min_storage_gb }} ГБ {{ result.standard.storage_type }}</li>
+                    <li>ОС: {{ result.standard.min_os_version }}</li>
+                </ul>
+            </div>
+        </div>
+
+        {% if result.mismatches %}
+        <h2 class="h6 text-danger">Несоответствия</h2>
+        <div class="table-responsive mb-3">
+            <table class="table table-sm table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Текущее</th>
+                        <th>Минимум</th>
+                        <th>Рекомендуется</th>
+                        <th>Серьёзность</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in result.mismatches %}
+                    <tr>
+                        <td>{{ m.parameter }}</td>
+                        <td>{{ m.current }}</td>
+                        <td>{{ m.required_min }}</td>
+                        <td>{{ m.recommended }}</td>
+                        <td><span class="badge bg-{% if m.severity=='high' %}danger{% elif m.severity=='medium' %}warning text-dark{% else %}secondary{% endif %}">{{ m.severity }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        {% if result.recommendations %}
+        <h2 class="h6">Рекомендации по замене</h2>
+        <ol>
+            {% for r in result.recommendations %}
+            <li>{{ r }}</li>
+            {% endfor %}
+        </ol>
+        {% endif %}
+    </div>
+</div>
+
+{% if report_text %}
+<details class="mb-3">
+    <summary class="btn btn-outline-secondary btn-sm">Текстовый отчёт (для копирования)</summary>
+    <pre class="bg-light p-3 mt-2 small">{{ report_text }}</pre>
+</details>
+{% endif %}
+{% endif %}
+{% endblock %}

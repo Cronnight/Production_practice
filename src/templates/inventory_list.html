@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Инвентарь компьютеров{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Инвентарь рабочих мест</h1>
+    <a href="{{ url_for('main.inventory_new') }}" class="btn btn-primary btn-sm">Добавить ПК</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover table-sm align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Инв. №</th>
+                <th>Сотрудник</th>
+                <th>Отдел</th>
+                <th>CPU</th>
+                <th>ОЗУ</th>
+                <th>Диск</th>
+                <th>ОС</th>
+                <th>Проверка</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.inventory_number }}</td>
+                <td>{{ item.employee_name }}</td>
+                <td>{{ item.department }}</td>
+                <td>{{ item.cpu_cores }} ядер @ {{ item.cpu_freq_ghz }} ГГц<br><small class="text-muted">{{ item.cpu_model }}</small></td>
+                <td>{{ item.ram_gb }} ГБ</td>
+                <td>{{ item.storage_gb }} ГБ {{ item.storage_type }}</td>
+                <td>{{ item.os_name }} {{ item.os_version }}</td>
+                <td>{{ item.last_checked.strftime('%d.%m.%Y') if item.last_checked else '—' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="text-muted text-center">Записей нет. Добавьте компьютер для сравнения.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Добавить компьютер{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Добавление компьютера в инвентарь</h1>
+<p class="text-muted">Укажите текущие характеристики рабочего места. Эти данные используются при сравнении со стандартом.</p>
+
+<form method="post" class="card card-body">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label class="form-label">Инвентарный номер *</label>
+            <input type="text" name="inventory_number" class="form-control" required placeholder="INV-2024-001">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">ФИО сотрудника *</label>
+            <input type="text" name="employee_name" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Отдел</label>
+            <input type="text" name="department" class="form-control">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Модель CPU</label>
+            <input type="text" name="cpu_model" class="form-control" placeholder="Intel Core i5-10400">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Ядер CPU *</label>
+            <input type="number" name="cpu_cores" class="form-control" required min="1" value="4">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Частота, ГГц *</label>
+            <input type="number" step="0.1" name="cpu_freq_ghz" class="form-control" required value="2.9">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">ОЗУ, ГБ *</label>
+            <input type="number" name="ram_gb" class="form-control" required min="1" value="8">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Накопитель, ГБ *</label>
+            <input type="number" name="storage_gb" class="form-control" required min="32" value="256">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Тип накопителя</label>
+            <select name="storage_type" class="form-select">
+                <option value="SSD">SSD</option>
+                <option value="NVMe">NVMe</option>
+                <option value="HDD">HDD</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">ОС</label>
+            <input type="text" name="os_name" class="form-control" value="Windows 10">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Версия ОС</label>
+            <input type="text" name="os_version" class="form-control" placeholder="22H2">
+        </div>
+        <div class="col-12">
+            <label class="form-label">Примечания</label>
+            <textarea name="notes" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="{{ url_for('main.inventory_list') }}" class="btn btn-outline-secondary">Отмена</a>
+        </div>
+    </div>
+</form>
+{% endblock %}

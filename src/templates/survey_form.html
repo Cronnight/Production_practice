@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Опрос потребностей в оборудовании{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Опрос: какие параметры оборудования вам нужны</h1>
+<p class="text-muted">Заполните форму. Данные сохраняются и доступны ИТ-отделу для планирования закупок и модернизации.</p>
+
+<form method="post" class="card card-body">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">ФИО сотрудника *</label>
+            <input type="text" name="employee_name" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Отдел *</label>
+            <input type="text" name="department" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Должность</label>
+            <input type="text" name="position" class="form-control">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Нужно ядер CPU</label>
+            <input type="number" name="needed_cpu_cores" class="form-control" min="1" max="64" placeholder="8">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Нужно ОЗУ, ГБ</label>
+            <input type="number" name="needed_ram_gb" class="form-control" min="2" max="256" placeholder="16">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Нужно накопителя, ГБ</label>
+            <input type="number" name="needed_storage_gb" class="form-control" min="64" max="8192" placeholder="512">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Тип накопителя</label>
+            <select name="needed_storage_type" class="form-select">
+                <option value="SSD">SSD</option>
+                <option value="NVMe">NVMe</option>
+                <option value="HDD">HDD</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Желаемая ОС</label>
+            <input type="text" name="needed_os" class="form-control" placeholder="Windows 11">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Приоритет</label>
+            <select name="priority" class="form-select">
+                <option value="low">Низкий</option>
+                <option value="medium" selected>Средний</option>
+                <option value="high">Высокий</option>
+            </select>
+        </div>
+        <div class="col-12">
+            <label class="form-label">Дополнительные требования</label>
+            <textarea name="additional_requirements" class="form-control" rows="3" placeholder="Например: дискретная видеокарта, два монитора, док-станция..."></textarea>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Отправить заявку</button>
+            <a href="{{ url_for('main.survey_list') }}" class="btn btn-outline-secondary">К списку заявок</a>
+        </div>
+    </div>
+</form>
+{% endblock %}

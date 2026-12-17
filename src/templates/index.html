@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Главная — Equipment Compliance{% endblock %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="h3">Веб-модуль опроса оборудования и проверки соответствия стандартам</h1>
+        <p class="text-muted">Сбор потребностей сотрудников · Корпоративные стандарты · Сравнение текущего парка · Рекомендации по замене</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center border-primary">
+            <div class="card-body">
+                <div class="display-6 text-primary">{{ stats.surveys }}</div>
+                <div class="small text-muted">Заявок (опросов)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center border-success">
+            <div class="card-body">
+                <div class="display-6 text-success">{{ stats.inventory }}</div>
+                <div class="small text-muted">Компьютеров в учёте</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center border-info">
+            <div class="card-body">
+                <div class="display-6 text-info">{{ stats.standards }}</div>
+                <div class="small text-muted">Активных стандартов</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center border-warning">
+            <div class="card-body">
+                <div class="display-6 text-warning">{{ stats.reports }}</div>
+                <div class="small text-muted">Отчётов сравнения</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Быстрые действия</div>
+            <div class="list-group list-group-flush">
+                <a href="{{ url_for('main.survey') }}" class="list-group-item list-group-item-action">Создать заявку (опрос потребностей)</a>
+                <a href="{{ url_for('main.inventory_new') }}" class="list-group-item list-group-item-action">Добавить компьютер в инвентарь</a>
+                <a href="{{ url_for('main.compare') }}" class="list-group-item list-group-item-action">Сравнить оборудование со стандартом</a>
+                <a href="{{ url_for('main.standards_list') }}" class="list-group-item list-group-item-action">Управление стандартами</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Последние заявки</div>
+            <ul class="list-group list-group-flush">
+                {% for s in recent_surveys %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ s.employee_name }} · {{ s.department }}</span>
+                    <span class="badge bg-secondary">{{ s.status }}</span>
+                </li>
+                {% else %}
+                <li class="list-group-item text-muted">Заявок пока нет</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
