@@ -1,0 +1,18 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main {
+    flex: 1;
+}
+.card .display-6 {
+    font-weight: 600;
+}
+pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.table th {
+    white-space: nowrap;
+}
